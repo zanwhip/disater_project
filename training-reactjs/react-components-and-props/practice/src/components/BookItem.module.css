@@ -1,0 +1,52 @@
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.read {
+  background-color: #d4edda;
+}
+
+.unread {
+  background-color: #f8d7da;
+}
+
+.titleLink {
+  color: #333;
+  text-decoration: none;
+}
+
+.buttonContainer {
+  display: flex;
+}
+
+.toggleButton,
+.deleteButton {
+  padding: 6px 12px;
+  margin-left: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: white;
+}
+
+.toggleButton {
+  background-color: #007bff;
+}
+
+.toggleButton:hover {
+  background-color: #0056b3;
+}
+
+.deleteButton {
+  background-color: #dc3545;
+}
+
+.deleteButton:hover {
+  background-color: #c82333;
+}

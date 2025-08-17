@@ -1,0 +1,11 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.noBooks {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}

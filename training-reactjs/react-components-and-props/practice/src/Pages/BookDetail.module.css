@@ -1,0 +1,28 @@
+.detailContainer {
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.detailContainer.read {
+  background-color: #d4edda;
+}
+
+.detailContainer.unread {
+  background-color: #f8d7da;
+}
+
+.backLink {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.notFound {
+  text-align: center;
+  color: #666;
+}
