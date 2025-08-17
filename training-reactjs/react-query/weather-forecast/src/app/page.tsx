@@ -27,7 +27,7 @@ export default function HomePage() {
     <div>
       <HeroSection />
       <FeatureSection />
-      <div className="px-20">
+      <div className="md:px-20 px-0">
         {/* Section 1 */}
         <div id="section-weather">
           <WeatherPanel />

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef, memo, JSX } from "react";
 import { useSession, signOut } from "next-auth/react";
-import { FaList } from "react-icons/fa";
+import { FaList, FaBars, FaTimes } from "react-icons/fa";
 import { AiOutlineGlobal } from "react-icons/ai";
 import { MdPersonOutline } from "react-icons/md";
 import { throttle } from "lodash";
@@ -13,7 +13,6 @@ import { throttle } from "lodash";
 import SearchBar from "../atoms/SearchBar";
 
 import { LOGO } from "@/constants/images";
-
 
 const LEFT_MENU = [
   "Dashboard",
@@ -39,6 +38,7 @@ function Navbar() {
     showSearchBar: false,
   });
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isHome = pathname === "/";
   const isWhiteBg = scrollState.isScrolled || activeMenu !== null;
@@ -90,45 +90,51 @@ function Navbar() {
           />
         </Link>
 
+        {/* Search bar (only for md+) */}
         <div
-          className={`transition-all duration-300 ${
+          className={`hidden md:block transition-all duration-300 ${
             scrollState.showSearchBar ? "opacity-100 w-1/2" : "opacity-0 w-0"
           } overflow-hidden`}
         >
           <SearchBar />
         </div>
 
-        <div className="flex items-center gap-4 md:gap-6 text-sm font-bold uppercase">
+        {/* Desktop menu */}
+        <div className="hidden md:flex items-center gap-4 md:gap-6 text-sm font-bold uppercase">
           <div className="hidden md:flex items-center gap-2">
             <span>Vietnam</span>
           </div>
 
-        
-
           {!session ? (
-            <>
-              <Link
-                href="/login"
-                className="flex items-center gap-2 bg-primary px-4 py-2 rounded-full text-white hover:bg-orange-600 font-bold uppercase"
-              >
-                <MdPersonOutline size={20} />
-                Sign In
-              </Link>
-            </>
+            <Link
+              href="/login"
+              className="flex items-center gap-2 bg-primary px-4 py-2 rounded-full text-white hover:bg-orange-600 font-bold uppercase"
+            >
+              <MdPersonOutline size={20} />
+              Sign In
+            </Link>
           ) : (
-            <>
-              <button
-                onClick={() => signOut({ callbackUrl: "/login" })}
-                className="bg-red-600 px-4 py-2 rounded text-white font-bold uppercase hover:bg-red-700"
-              >
-                Logout
-              </button>
-            </>
+            <button
+              onClick={() => signOut({ callbackUrl: "/login" })}
+              className="bg-red-600 px-4 py-2 rounded text-white font-bold uppercase hover:bg-red-700"
+            >
+              Logout
+            </button>
           )}
         </div>
+
+        {/* Mobile menu button */}
+        <button
+          className="md:hidden text-xl"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        >
+          {mobileMenuOpen ? <FaTimes /> : <FaBars />}
+        </button>
       </div>
+
+      {/* Desktop menu items */}
       {showMenu && (
-        <div className="w-full px-4 md:px-10 lg:px-36 py-2 flex justify-between text-sm font-bold uppercase">
+        <div className="hidden md:flex w-full px-4 md:px-10 lg:px-36 py-2 justify-between text-sm font-bold uppercase">
           <div className="flex gap-6">
             {LEFT_MENU.map((item, index) => (
               <button
@@ -160,6 +166,41 @@ function Navbar() {
         </div>
       )}
 
+      {/* Mobile menu panel */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-white w-full px-4 py-4 shadow-md border-t">
+          <div className="flex flex-col gap-4">
+            {LEFT_MENU.concat(RIGHT_MENU).map((item, index) => (
+              <button
+                key={index}
+                onClick={() => setActiveMenu(item)}
+                className="text-black font-bold text-left hover:text-primary transition"
+              >
+                {item}
+              </button>
+            ))}
+
+            {!session ? (
+              <Link
+                href="/login"
+                className="flex items-center gap-2 bg-primary px-4 py-2 rounded-full text-white hover:bg-orange-600 font-bold uppercase"
+              >
+                <MdPersonOutline size={20} />
+                Sign In
+              </Link>
+            ) : (
+              <button
+                onClick={() => signOut({ callbackUrl: "/login" })}
+                className="bg-red-600 px-4 py-2 rounded text-white font-bold uppercase hover:bg-red-700"
+              >
+                Logout
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Dropdown menu */}
       {activeMenu && (
         <div className="absolute left-0 w-full bg-white max-h-[75vh] shadow-lg border-t z-50">
           <div className="container mx-auto px-4 md:px-10 lg:px-36 py-8">

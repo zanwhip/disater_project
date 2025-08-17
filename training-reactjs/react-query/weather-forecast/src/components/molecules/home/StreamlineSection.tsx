@@ -21,7 +21,7 @@ export default function ProcessSteps() {
 
   return (
     <div className="rounded border border-gray-100 shadow-xl">
-      <h2 className="text-4xl font-bold mb-8 px-40 pt-10">
+      <h2 className="text-4xl font-bold mb-8 md:px-40 px-0 pt-10">
         Hướng dẫn an toàn khi thiên tai xảy ra
       </h2>
       <div className="flex flex-col md:flex-row gap-16 items-center px-6  pb-10">
